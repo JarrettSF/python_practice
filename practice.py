@@ -174,6 +174,33 @@ def dynamic_calculation(transactions):
 
     return revenue_by_category
 
+#returns customer spending analysis
+
+def customer_spending_analysis(transactions):
+
+    if transactions == []:
+        return 0
+
+    unique_customer = []
+
+    for customer in transactions:
+        if customer["customer"] not in unique_customer:
+            unique_customer.append(customer["customer"])
+
+    customer_revenue = {}
+
+    for customer in unique_customer:
+        amount = 0
+
+        for transaction in transactions:
+            if transaction["customer"] == customer and transaction["status"] == "completed":
+                amount += transaction["amount"]
+
+        customer_revenue[customer] = round(amount, 2)
+
+    return customer_revenue
+
+#returns highest spending customer
 
     
 
