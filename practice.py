@@ -201,10 +201,27 @@ def customer_spending_analysis(transactions):
     return customer_revenue
 
 #returns highest spending customer
+def customer_revenue_high(transactions):
+
+    if transactions == []:
+        return None
+
+    total_revenue = customer_spending_analysis(transactions)
+
+    cs = {}
+
+    highest = 0
+    name = " "
+
+    for customer in total_revenue:
+        if total_revenue[customer] > highest:
+            highest = total_revenue[customer]
+            name = customer
+
+    return name, highest
 
     
-
-
+    
 
 
 
