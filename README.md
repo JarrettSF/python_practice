@@ -1,2 +1,4 @@
-# python_practice
-constantly changing python code
+# Transaction Intelligence System
+
+
+python functions that return processed transaction data
